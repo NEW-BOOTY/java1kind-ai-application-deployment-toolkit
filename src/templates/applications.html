@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Applications{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem">
+  <div class="page-title" style="margin:0">⚙ Applications</div>
+  <button class="btn btn-primary" onclick="document.getElementById('add-modal').classList.add('open')">+ Add Application</button>
+</div>
+{% if apps %}<table><thead><tr><th>Name</th><th>Path</th><th>Runtime</th><th>Status</th><th>Readiness</th><th></th></tr></thead><tbody>
+{% for a in apps %}<tr>
+  <td style="font-weight:600;color:var(--text)">{{a.name}}</td>
+  <td style="font-family:monospace;font-size:.7rem;color:var(--text3)">{{a.path[:40]}}{% if a.path|length>40%}…{% endif %}</td>
+  <td>{{a.runtime or '—'}}</td>
+  <td><span class="badge badge-gray">{{a.status}}</span></td>
+  <td><span class="badge {{'badge-green' if a.readiness_ready else 'badge-gray'}}">{{'Ready' if a.readiness_ready else str(a.readiness_issues)+' issues' if a.status=='analyzed' else '—'}}</span></td>
+  <td><a href="{{ url_for('main.app_detail', aid=a.id) }}" class="btn btn-secondary" style="font-size:.7rem;padding:.2rem .6rem">Open →</a></td>
+</tr>{% endfor %}</tbody></table>
+{% else %}<div class="card"><p style="color:var(--text3)">No applications yet.</p></div>{% endif %}
+<div class="modal-bg" id="add-modal" onclick="if(event.target===this)this.classList.remove('open')">
+<div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:1rem"><h3>Add Application</h3><button onclick="document.getElementById('add-modal').classList.remove('open')" style="background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer">×</button></div>
+<form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field"><label>Application Name *</label><input name="name" required></div>
+<div class="field"><label>Project Path *</label><input name="path" required placeholder="/path/to/your/project"></div>
+<button type="submit" class="btn btn-primary" style="width:100%">Add Application</button>
+</form></div></div>
+{% endblock %}

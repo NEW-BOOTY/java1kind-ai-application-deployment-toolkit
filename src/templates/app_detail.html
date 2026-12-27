@@ -1,0 +1,75 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}{{app.name}} — Deployment{% endblock %}
+{% block content %}
+<a href="{{ url_for('main.applications') }}" style="color:var(--text3);font-size:.78rem;text-decoration:none">← Applications</a>
+<div class="page-title" style="margin-top:.6rem">⚙ {{app.name}}</div>
+<div class="card" style="margin-bottom:1rem">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;font-size:.82rem;margin-bottom:1rem">
+    <div><span style="color:var(--text3)">Path:</span> <code style="font-size:.72rem">{{app.path[:35]}}…</code></div>
+    <div><span style="color:var(--text3)">Runtime:</span> {{app.runtime or '—'}}</div>
+    <div><span style="color:var(--text3)">Framework:</span> {{app.framework or '—'}}</div>
+    <div><span style="color:var(--text3)">Port:</span> {{app.port or '—'}}</div>
+    <div><span style="color:var(--text3)">Status:</span> <span class="badge badge-gray">{{app.status}}</span></div>
+    <div><span style="color:var(--text3)">Readiness:</span> <span class="badge {{'badge-green' if app.readiness_ready else 'badge-yellow' if app.status=='analyzed' else 'badge-gray'}}">{{'Deploy-Ready' if app.readiness_ready else str(app.readiness_issues)+' blocking' if app.status=='analyzed' else 'Not analyzed'}}</span></div>
+  </div>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+    <button class="btn btn-warn" id="analyze-btn" onclick="analyzeApp({{app.id}})">🔍 Detect & Analyze</button>
+    <button class="btn btn-primary" id="prepare-docker-btn" onclick="prepareDeployment({{app.id}},'docker')">🐳 Prepare Docker</button>
+    <button class="btn btn-secondary" id="prepare-cloudflare-btn" onclick="prepareDeployment({{app.id}},'cloudflare')">☁ Prepare Cloudflare</button>
+    <button class="btn btn-secondary" id="prepare-podman-btn" onclick="prepareDeployment({{app.id}},'podman')">Prepare Podman</button>
+    <button class="btn btn-secondary" id="prepare-linux-btn" onclick="prepareDeployment({{app.id}},'linux')">Prepare Linux/nginx</button>
+  </div>
+  <div id="action-result" style="margin-top:.75rem;font-size:.78rem;white-space:pre-wrap"></div>
+</div>
+{% if deployments %}
+<div class="card">
+  <div style="font-size:.72rem;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem">Deployment Packages</div>
+  <table><thead><tr><th>Target</th><th>Status</th><th>Files</th><th>Output</th><th>Date</th></tr></thead><tbody>
+  {% for d in deployments %}<tr>
+    <td><span class="badge badge-blue">{{d.target}}</span></td>
+    <td><span class="badge {{'badge-green' if d.status=='prepared' else 'badge-yellow'}}">{{d.status}}</span></td>
+    <td>{{d.files_generated}}</td>
+    <td style="font-family:monospace;font-size:.68rem;color:var(--text3)">{{d.output_dir[-40:] if d.output_dir else '—'}}</td>
+    <td style="color:var(--text3)">{{d.created_at.strftime('%m/%d %H:%M')}}</td>
+  </tr>{% endfor %}</tbody></table>
+</div>
+{% endif %}
+<script>
+function getCsrf() {
+  const m = document.cookie.match(/csrf_token=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : '';
+}
+function analyzeApp(aid) {
+  var btn = document.getElementById('analyze-btn');
+  var res = document.getElementById('action-result');
+  btn.disabled = true; btn.textContent = '⏳ Analyzing…';
+  var fd = new FormData(); fd.append('csrf_token', getCsrf());
+  fetch('/applications/' + aid + '/analyze', {method:'POST', body:fd})
+    .then(r => r.json()).then(d => {
+      btn.disabled = false; btn.textContent = '🔍 Detect & Analyze';
+      if (d.ok) {
+        res.style.color = '#86efac';
+        res.textContent = '✅ Runtime: ' + d.runtime + ' | Framework: ' + d.framework + ' | Port: ' + d.port + '\nDeploy-Ready: ' + d.ready + ' | Blocking: ' + d.blocking;
+        setTimeout(() => location.reload(), 1500);
+      } else { res.style.color = '#fca5a5'; res.textContent = '❌ ' + d.error; }
+    });
+}
+function prepareDeployment(aid, target) {
+  var btn = document.getElementById('prepare-' + target + '-btn');
+  var res = document.getElementById('action-result');
+  btn.disabled = true; btn.textContent = '⏳ Preparing…';
+  var fd = new FormData(); fd.append('target', target); fd.append('csrf_token', getCsrf());
+  fetch('/applications/' + aid + '/prepare', {method:'POST', body:fd})
+    .then(r => r.json()).then(d => {
+      btn.disabled = false; btn.textContent = {'docker':'🐳 Prepare Docker','cloudflare':'☁ Prepare Cloudflare','podman':'Prepare Podman','linux':'Prepare Linux/nginx'}[target] || ('Prepare ' + target);
+      if (d.ok) {
+        res.style.color = d.status === 'prepared' ? '#86efac' : '#fde68a';
+        res.textContent = (d.status === 'prepared' ? '✅' : '⚠') + ' Deployment package ready. Files: ' + d.files + '\n' + (d.blocked_reason || 'Ready to deploy.');
+        setTimeout(() => location.reload(), 1500);
+      } else { res.style.color = '#fca5a5'; res.textContent = '❌ ' + d.error; }
+    });
+}
+</script>
+{% endblock %}
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

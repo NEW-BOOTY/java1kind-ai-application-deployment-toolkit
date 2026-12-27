@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Application Deployment Toolkit — JAVA1KIND™</title>
+<meta name="description" content="Point it at a local project folder: it detects the stack, checks deployment readiness, and generates the deployment files for you to review.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',system-ui,sans-serif;background:#070707;color:#d8d8d8;line-height:1.65}
+a{color:#e3c565}header,main,footer{max-width:980px;margin:0 auto;padding:1.25rem}
+nav{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;border-bottom:1px solid #333;padding-bottom:.8rem}
+nav b{color:#c9a227;letter-spacing:.06em}
+.hero{text-align:center;padding:3rem 0 1rem}
+.eyebrow{color:#a8a8a8;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;color:#e3c565;margin:.5rem auto;max-width:760px}
+.lede{font-size:1.15rem;max-width:680px;margin:1rem auto;color:#c8c8c8}
+.heroimg{width:100%;border:1px solid #c9a227;border-radius:18px;margin:1.8rem 0 .5rem;box-shadow:0 24px 70px rgba(201,162,39,.18)}
+.brand{width:150px;border-radius:10px;border:1px solid #444;margin-top:1rem}
+.btn{display:inline-block;background:linear-gradient(180deg,#e3c565,#c9a227);color:#0a0a0a;font-weight:800;padding:.8rem 1.5rem;border-radius:999px;text-decoration:none}
+.muted{color:#a8a8a8}h2{color:#e3c565;text-align:center;margin:3rem 0 1.4rem;font-size:1.9rem}
+.pipeline{position:relative;max-width:760px;margin:0 auto;padding-left:2.6rem}
+.pipeline:before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,#b91c1c,#c9a227 18%,#c9c9c9 55%,#c9a227);border-radius:3px}
+.stage{position:relative;background:#141414;border:1px solid #333;border-radius:14px;padding:1.15rem 1.3rem;margin:0 0 1.1rem}
+.stage:before{content:attr(data-n);position:absolute;left:-2.6rem;top:1rem;width:36px;height:36px;border-radius:50%;background:#0a0a0a;border:2px solid #c9a227;color:#e3c565;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stage h3{margin:.1rem 0 .4rem;color:#f0d98a}.stage p{margin:0}
+.scope{max-width:760px;margin:0 auto;background:#120d05;border:1px solid #6b5516;border-left:5px solid #b91c1c;border-radius:12px;padding:1.2rem 1.4rem}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.tier{background:linear-gradient(180deg,#1a170e,#101010);border:1px solid #c9a227;border-radius:18px;padding:1.5rem;text-align:center}
+.tier .tag{color:#a8a8a8;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem}
+.price{font-size:2.6rem;color:#e3c565;font-weight:800;margin:.4rem 0}.price span{font-size:.95rem;color:#a8a8a8;font-weight:400}
+pre{background:#0d0d0d;color:#e3c565;padding:1.1rem;border:1px solid #333;border-radius:12px;overflow:auto;max-width:640px;margin:1rem auto}
+code{color:#e3c565}.center{text-align:center}
+footer{border-top:1px solid #333;color:#a8a8a8;font-size:.9rem;text-align:center;margin-top:3rem}
+</style></head><body>
+<header><nav><b>JAVA1KIND™</b><a href="index.html">Product</a><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="index.html#run">How it runs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:Java1kind@programmer.net">Contact</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">JAVA1KIND™ · J1K-ADT-007 · v1.0.0</p>
+<h1>AI Application Deployment Toolkit</h1>
+<p class="lede">Point it at a local project folder: it detects the stack, checks deployment readiness, and generates the deployment files for you to review.</p>
+<p><a class="btn" href="mailto:Java1kind@programmer.net">Contact to buy</a></p>
+<p class="muted">Self-hosted software. Runs on your machine with Python — Docker is not required.</p>
+<img class="heroimg" src="assets/hero.webp" alt="Golden deployment pipeline with containers rising into orbit">
+<br><img class="brand" src="assets/brand.webp" alt="JAVA1KIND™ brand artwork in black, gold and silver">
+</section>
+<h2 id="features">Features — stage by stage</h2>
+<div class="pipeline">
+<div class="stage" data-n="1"><h3>Project detection</h3><p>Detects runtime (Python, Node, Go and others), framework, database signals, environment-file presence, and likely port from the project folder you specify.</p></div>
+<div class="stage" data-n="2"><h3>Readiness checks</h3><p>A deployment-readiness report lists checks with severity, including blocking issues, before you ship.</p></div>
+<div class="stage" data-n="3"><h3>Generated deployment files</h3><p>From the web UI, prepare a Docker package (Dockerfile.generated and docker-compose.generated.yml) or a Cloudflare Pages package (wrangler.generated.toml), plus an environment-variable template (.env.example.generated) when variables are found and a DEPLOYMENT_GUIDE.generated.md.</p></div>
+<div class="stage" data-n="4"><h3>Application &amp; deployment history</h3><p>Register applications, re-analyze them, and keep a history of prepared deployments with file counts and blocked reasons.</p></div>
+<div class="stage" data-n="5"><h3>Local account &amp; data</h3><p>First-run administrator setup and login with CSRF protection. Records and generated packages are stored locally under ~/.java1kind/adt/.</p></div>
+</div>
+<h2>Honest scope</h2>
+<div class="scope"><p>The toolkit prepares and checks deployment files; it does not deploy to a cloud provider for you and makes no AI-model calls. Generated files are starting points — review them, fill in real environment values, and test in staging before production. For unrecognized runtimes the generated Dockerfile is a generic template that needs your build steps.</p></div>
+<h2 id="pricing">Pricing — deployment tiers</h2>
+<div class="tiers">
+<div class="tier"><p class="tag">Intro</p><p class="price">$12 <span>one-time</span></p></div>
+<div class="tier"><p class="tag">Pro</p><p class="price">$19 <span>one-time</span></p></div>
+<div class="tier"><p class="tag">Commercial</p><p class="price">$32 <span>one-time</span></p></div>
+</div>
+<p class="muted center">Tier licensing scope is confirmed at purchase. Contact <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a> to buy or ask which tier fits.</p>
+<h2 id="run">How it runs</h2>
+<p class="center">Requirements: Python 3.9 or higher on macOS, Linux, or Windows via WSL2. No Docker required.</p>
+<pre>./install.sh
+./start.sh
+# open http://127.0.0.1:5007</pre>
+<p class="center">Then open the address below and create your administrator account on first run. Stop it with <code>./stop.sh</code> and check it with <code>./status.sh</code>.</p>
+<h2>Contact</h2><p class="center">Email <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a> for purchase, licensing, or support questions.</p>
+</main>
+<footer><p>Copyright © 2026 Devin B. Royal. All Rights Reserved.</p><p>Questions: <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></footer>
+</body></html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

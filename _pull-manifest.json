@@ -1,0 +1,141 @@
+{
+  "remote": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT",
+  "files": [
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/CHANGELOG.md",
+      "listed_size": 507,
+      "written_size": 507
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/INSTALL.md",
+      "listed_size": 544,
+      "written_size": 544
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/LICENSE.md",
+      "listed_size": 402,
+      "written_size": 402
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/QUICKSTART.md",
+      "listed_size": 605,
+      "written_size": 605
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/README.md",
+      "listed_size": 223,
+      "written_size": 223
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/SECURITY.md",
+      "listed_size": 594,
+      "written_size": 594
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/START-HERE.md",
+      "listed_size": 739,
+      "written_size": 739
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/SUPPORT.md",
+      "listed_size": 661,
+      "written_size": 661
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/VERSION",
+      "listed_size": 6,
+      "written_size": 6
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/install.sh",
+      "listed_size": 660,
+      "written_size": 660
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/migrations/001_initial.sql",
+      "listed_size": 223,
+      "written_size": 223
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/requirements.txt",
+      "listed_size": 186,
+      "written_size": 186
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/app.py",
+      "listed_size": 10698,
+      "written_size": 10698
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/core/deployment_toolkit.py",
+      "listed_size": 27952,
+      "written_size": 27952
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/app_detail.html",
+      "listed_size": 4565,
+      "written_size": 4565
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/applications.html",
+      "listed_size": 2145,
+      "written_size": 2145
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/base.html",
+      "listed_size": 3953,
+      "written_size": 3953
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/dashboard.html",
+      "listed_size": 1880,
+      "written_size": 1880
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/deployments.html",
+      "listed_size": 1000,
+      "written_size": 1000
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/list.html",
+      "listed_size": 2698,
+      "written_size": 2698
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/login.html",
+      "listed_size": 850,
+      "written_size": 850
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/src/templates/setup.html",
+      "listed_size": 1011,
+      "written_size": 1011
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/start.sh",
+      "listed_size": 798,
+      "written_size": 798
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/status.sh",
+      "listed_size": 424,
+      "written_size": 424
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/stop.sh",
+      "listed_size": 378,
+      "written_size": 378
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/tests/test_deployment_toolkit.py",
+      "listed_size": 7815,
+      "written_size": 7815
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/07-AI-APPLICATION-DEPLOYMENT/uninstall.sh",
+      "listed_size": 409,
+      "written_size": 409
+    }
+  ],
+  "skipped": []
+}

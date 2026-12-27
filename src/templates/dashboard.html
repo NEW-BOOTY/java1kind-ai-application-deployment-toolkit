@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Deployment Toolkit{% endblock %}
+{% block content %}
+<div class="page-title">📦 Deployment Toolkit Dashboard</div>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-val">{{apps}}</div><div class="stat-lbl">Applications</div></div>
+  <div class="stat-card"><div class="stat-val" style="color:var(--success)">{{ready}}</div><div class="stat-lbl">Deploy-Ready</div></div>
+  <div class="stat-card"><div class="stat-val">{{deployments}}</div><div class="stat-lbl">Deployments</div></div>
+</div>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+    <h2 style="font-size:.8rem;color:var(--text3);text-transform:uppercase;letter-spacing:.07em">Recent Applications</h2>
+    <a href="{{ url_for('main.applications') }}" class="btn btn-primary">+ Add Application</a>
+  </div>
+  {% if recent %}<table><thead><tr><th>Name</th><th>Runtime</th><th>Framework</th><th>Readiness</th><th></th></tr></thead><tbody>
+  {% for a in recent %}<tr>
+    <td style="font-weight:600;color:var(--text)">{{a.name}}</td>
+    <td>{{a.runtime or '—'}}</td><td>{{a.framework or '—'}}</td>
+    <td><span class="badge {{'badge-green' if a.readiness_ready else 'badge-yellow' if a.status=='analyzed' else 'badge-gray'}}">
+      {{'Ready' if a.readiness_ready else str(a.readiness_issues) + ' issues' if a.status=='analyzed' else 'Not analyzed'}}
+    </span></td>
+    <td><a href="{{ url_for('main.app_detail', aid=a.id) }}" class="btn btn-secondary" style="font-size:.7rem;padding:.2rem .6rem">View →</a></td>
+  </tr>{% endfor %}</tbody></table>
+  {% else %}<p style="color:var(--text3);font-size:.82rem">No applications yet. <a href="{{ url_for('main.applications') }}" style="color:var(--accent)">Add a project to deploy →</a></p>{% endif %}
+</div>
+{% endblock %}

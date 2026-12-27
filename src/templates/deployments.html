@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Deployments{% endblock %}
+{% block content %}
+<div class="page-title">🚀 All Deployments</div>
+{% if deployments %}<table><thead><tr><th>Application</th><th>Target</th><th>Status</th><th>Files</th><th>Blocked Reason</th><th>Date</th></tr></thead><tbody>
+{% for d in deployments %}<tr>
+  <td style="color:var(--text)">{{d.application.name if d.application else d.app_id}}</td>
+  <td><span class="badge badge-blue">{{d.target}}</span></td>
+  <td><span class="badge {{'badge-green' if d.status=='prepared' else 'badge-yellow'}}">{{d.status}}</span></td>
+  <td>{{d.files_generated}}</td>
+  <td style="color:var(--warn);font-size:.75rem">{{d.blocked_reason or '—'}}</td>
+  <td style="color:var(--text3)">{{d.created_at.strftime('%Y-%m-%d %H:%M')}}</td>
+</tr>{% endfor %}</tbody></table>
+{% else %}<div class="card"><p style="color:var(--text3)">No deployments yet. Analyze an application and prepare a deployment package.</p></div>{% endif %}
+{% endblock %}
